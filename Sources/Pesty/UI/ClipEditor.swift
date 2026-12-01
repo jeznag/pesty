@@ -104,7 +104,7 @@ private final class TextClipEditorController: NSObject, NSTextViewDelegate, NSWi
         panel.titlebarAppearsTransparent = true
         panel.isMovableByWindowBackground = true
         panel.isReleasedWhenClosed = false
-        panel.level = NSWindow.Level(rawValue: NSWindow.Level.modalPanel.rawValue + 1)
+        panel.level = PestyWindowLevel.editor
         panel.minSize = NSSize(width: 520, height: 380)
         panel.standardWindowButton(.closeButton)?.isHidden = true
         panel.standardWindowButton(.miniaturizeButton)?.isHidden = true

@@ -65,7 +65,7 @@ final class BarWindowController: NSWindowController, NSWindowDelegate {
             backing: .buffered,
             defer: false)
         panel.isFloatingPanel = true
-        panel.level = .modalPanel
+        panel.level = PestyWindowLevel.bar
         panel.backgroundColor = .clear
         panel.isOpaque = false
         panel.hasShadow = true
@@ -150,7 +150,7 @@ final class BarWindowController: NSWindowController, NSWindowDelegate {
     func show() {
         guard let panel = window else { return }
         guard let screen = Self.targetScreen() else { return }
-        panel.level = Settings.shared.hideOnClickOutside ? .modalPanel : .floating
+        panel.level = Settings.shared.hideOnClickOutside ? PestyWindowLevel.bar : PestyWindowLevel.persistentBar
         let vf = screen.visibleFrame
         let onScreen = BarResizeGeometry.panelFrame(
             for: Settings.shared.barHeight,
